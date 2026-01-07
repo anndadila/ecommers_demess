@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>images/logo.jpeg - Pencarian</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(30, 30, 30, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-actions button,
+        .header-actions a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .header-actions button:hover,
+        .header-actions a:hover {
+            color: #33cb98;
+        }
+        
+        .hamburger-menu {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #e0e0e0;
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #33cb98;
+            color: #121212;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Sidebar Menu */
+        .sidebar-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: #1e1e1e;
+            z-index: 1000;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sidebar-menu.active {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .sidebar-logo {
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-logo img {
+            height: 50%;
+            width: auto;
+        }
+        
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #e0e0e0;
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .sidebar-nav li {
+            border-bottom: 1px solid #333;
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .sidebar-nav a:hover {
+            background-color: #2a2a2a;
+            color: #33cb98;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Search Overlay */
+        #searchOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30, 30, 30, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 100px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        #searchOverlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .search-input-group {
+            display: flex;
+            border: 2px solid #33cb98;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #modalSearchInput {
+            flex-grow: 1;
+            padding: 15px 20px;
+            border: none;
+            font-size: 1.2rem;
+            outline: none;
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+        }
+
+        #modalSearchButton {
+            padding: 15px 20px;
+            background-color: #33cb98;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        #modalSearchButton:hover {
+            background-color: #2bb386;
+        }
+
+        #closeSearch {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        #closeSearch:hover {
+            color: #33cb98;
+        }
+
+        /* Popular Search Terms Styling */
+        .popular-terms {
+            margin-top: 20px;
+            padding-left: 5px;
+        }
+
+        .popular-terms h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        .terms-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-term {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-term:hover {
+            background-color: #33cb98;
+            color: #121212;
+        }
+        
+        /* Search Page */
+        .search-page {
+            margin-top: 70px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-container-main {
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* Search Sidebar & Results (Sama) */
+        
+        .search-sidebar {
+            flex: 0 0 280px;
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+        
+        .search-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+        
+        .filter-section {
+            margin-bottom: 30px;
+        }
+        
+        .filter-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #33cb98;
+        }
+        
+        .filter-option label {
+            font-size: 14px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        
+        .see-more {
+            color: #999;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #333;
+            margin: 25px 0;
+        }
+        
+        .search-results {
+            flex: 1;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .results-count {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background: #1e1e1e;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-color: #33cb98;
+        }
+        
+        .product-image {
+            height: 220px; /* Diperkecil dari 300px */
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .current-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #33cb98;
+        }
+        
+        .original-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .product-type {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .discount-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .reset-filters {
+            background: #33cb98;
+            color: #121212;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        
+        .reset-filters:hover {
+            background: #2bb386;
+        }
+        
+        /* Footer (Diperbarui untuk fokus pada Payment & Copyright) */
+        footer {
+            background: #121212;
+            padding: 60px 20px 0;
+            border-top: 1px solid #333;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .payment-shipment-methods {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .method-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            text-transform: uppercase;
+        }
+
+        .method-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .method-icons img {
+            height: 25px;
+            width: auto;
+            max-width: 80px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            filter: brightness(0.8);
+        }
+
+        .shipment-icons img {
+            height: 35px;
+            width: auto;
+        }
+
+        /* Copyright */
+        .copyright {
+            background: #1e1e1e;
+            color: #999;
+            font-size: 14px;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            width: 100%;
+        }
+        
+        /* --- SIZE SELECTION MODAL --- */
+        .size-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .size-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .size-modal-content {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .size-modal.active .size-modal-content {
+            transform: translateY(0);
+        }
+        
+        .size-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .size-modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        
+        .close-size-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .close-size-modal:hover {
+            color: #e0e0e0;
+        }
+        
+        .size-modal-product {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .size-modal-image {
+            width: 100px;
+            height: 100px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+        
+        .size-modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .size-modal-details {
+            flex: 1;
+        }
+        
+        .size-modal-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+        
+        .size-modal-price {
+            color: #33cb98;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .size-selection {
+            margin: 20px 0;
+        }
+        
+        .size-selection-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+        
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .size-option {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #444;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        
+        .size-option:hover {
+            border-color: #33cb98;
+        }
+        
+        .size-option.selected {
+            background-color: #33cb98;
+            color: #121212;
+            border-color: #33cb98;
+        }
+        
+        .size-option.unavailable {
+            background-color: #2a2a2a;
+            color: #666;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        .size-modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .size-modal-add-to-cart {
+            flex: 1;
+            padding: 15px;
+            background-color: #33cb98;
+            color: #121212;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .size-modal-add-to-cart:hover {
+            background-color: #2bb386;
+        }
+        
+        .size-modal-add-to-cart:disabled {
+            background-color: #444;
+            color: #666;
+            cursor: not-allowed;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .search-container-main {
+                flex-direction: column;
+            }
+            
+            .search-sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .header-actions a:not(.hamburger-menu) {
+                display: none;
+            }
+            
+            .method-icons img {
+                height: 20px;
+            }
+            .shipment-icons img {
+                height: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-page {
+                padding: 20px 15px;
+            }
+            
+            .sidebar-menu {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .size-modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="hamburger-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.htm" class="logo">
+                <!-- Logo placeholder - replace with your logo -->
+                <img src="images/logo.jpeg" alt="logo.jpeg">
+            </a>
+            <div class="user-status" id="userStatus" style="display: none; margin-right: 20px; font-size: 14px;">
+    <span style="color: #33cb98; font-weight: 500;" id="userEmailDisplay"></span>
+    <button id="logoutHeaderBtn" style="margin-left: 10px; background: none; border: none; color: #aaa; cursor: pointer; font-size: 12px;">
+        Logout
+    </button>
+</div>
+
+            <div class="header-actions">
+                <button id="searchIcon" aria-label="Search"><i class="fas fa-search"></i></button>
+                <a href="account.htm"><i class="fas fa-user"></i></a>
+                <a href="cart.htm" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="searchOverlay">
+        <div class="search-container">
+            <button id="closeSearch" aria-label="Close Search">&times;</button>
+            <div class="search-input-group">
+                <input type="text" id="modalSearchInput" placeholder="Search for products, collections..." aria-label="Search Input">
+                <button id="modalSearchButton" aria-label="Perform Search"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="popular-terms">
+                <h4>Popular Search Terms:</h4>
+                <div class="terms-list">
+                    <span class="search-term" data-term="Jacket">Jacket</span>
+                    <span class="search-term" data-term="Hoodie">Hoodie</span>
+                    <span class="search-term" data-term="T-shirt">T-shirt</span>
+                    <span class="search-term" data-term="Denim">Denim</span>
+                    <span class="search-term" data-term="New Arrivals">New Arrivals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-menu">
+        <div class="sidebar-header">
+            <a href="index.htm" class="sidebar-logo">
+                <!-- Logo placeholder - replace with 555your logo -->
+                <img src="images/logo.jpeg" alt="logo.jpeg">
+            </a>
+            <button class="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="index.htm">Home</a></li>
+            <li><a href="shop.htm">Shop</a></li>
+            <li><a href="about.htm">About</a></li>
+        </ul>
+    </div>
+    
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Size Selection Modal -->
+    <div class="size-modal">
+        <div class="size-modal-content">
+            <div class="size-modal-header">
+                <div class="size-modal-title">Pilih Ukuran</div>
+                <button class="close-size-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="size-modal-product">
+                <div class="size-modal-image">
+                    <img id="sizeModalImage" src="" alt="Product Image">
+                </div>
+                <div class="size-modal-details">
+                    <div class="size-modal-name" id="sizeModalName">Product Name</div>
+                    <div class="sizeModalPrice" id="sizeModalPrice">Rp 0</div>
+                </div>
+            </div>
+            
+            <div class="size-selection">
+                <div class="size-selection-title">Pilih Ukuran:</div>
+                <div class="size-options" id="sizeOptions">
+                    <!-- Size options will be dynamically added here -->
+                </div>
+            </div>
+            
+            <div class="size-modal-actions">
+                <button class="size-modal-add-to-cart" id="sizeModalAddToCart" disabled>
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <section class="search-page">
+        <div class="search-container-main">
+            <div class="search-sidebar">
+                <h2 class="search-title">Search</h2>
+                
+                <div class="filter-section">
+                    <h3>Categories</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="tees" name="categories" value="tees">
+                            <label for="tees">Tees</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="shirts" name="categories" value="shirts">
+                            <label for="shirts">Shirts</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="outerwear" name="categories" value="outerwear">
+                            <label for="outerwear">Outerwear</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="sweaters" name="categories" value="sweaters">
+                            <label for="sweaters">Sweaters</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="pants" name="categories" value="pants">
+                            <label for="pants">Pants</label>
+                        </div>
+                    </div>
+                    <a href="#" class="see-more">See More</a>
+                </div>
+                <div class="divider"></div>
+                <div class="filter-section">
+                    <h3>Product Type</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="radio" id="all-products" name="product-type" value="all" checked>
+                            <label for="all-products">All Products</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="discount" name="product-type" value="discount">
+                            <label for="discount">Discount</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="filter-section">
+                    <h3>Availability</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="radio" id="all" name="availability" value="all" checked>
+                            <label for="all">All</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="in-stock" name="availability" value="in-stock">
+                            <label for="in-stock">In Stock</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="filter-section">
+                    <h3>Price</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="radio" id="under-370" name="price" value="under-370" checked>
+                            <label for="under-370">Under Rp 370,000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="370-500" name="price" value="370-500">
+                            <label for="370-500">Rp 370,000 - Rp 500,000</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="over-500" name="price" value="over-500">
+                            <label for="over-500">Over Rp 500,000</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="reset-filters" id="resetFilters">Reset All Filters</button>
+            </div>
+            
+            <div class="search-results">
+                <div class="results-header">
+                    <div class="results-count" id="resultsCount">Showing 11 products</div>
+                    <div class="sort-options">
+                        <label for="sort">Sort:</label>
+                        <select id="sort">
+                            <option value="recent">Recent</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="payment-shipment-methods">
+            
+            <div class="method-title">Payment Method</div>
+            <div class="method-icons">
+                <img src="images/logo_payment/bri.png" alt="BRI">
+                <img src="images/logo_payment/bca.png" alt="BCA">
+                <img src="images/logo_payment/bni.png" alt="BNI">
+                <img src="images/logo_payment/bsi.png" alt="BSI">
+                <img src="images/logo_payment/mandiri.png" alt="Mandiri">
+                <img src="images/logo_payment/ovo.png" alt="OVO">
+                <img src="images/logo_payment/gopay.png" alt="Gopay">
+                <img src="images/logo_payment/visa.png" alt="Visa">
+                <img src="images/logo_payment/master.png" alt="Mastercard">
+                <img src="images/logo_payment/alfamart.png" alt="Alfamart">
+                <img src="images/logo_payment/indomaret.png" alt="Indomaret">
+            </div>
+
+            <div class="method-title">Shipment Method</div>
+            <div class="method-icons shipment-icons">
+                <img src="images/logo_payment/JNE.png" alt="JNE">
+                <img src="images/logo_payment/J&T.png" alt="J&T">
+                <img src="images/logo_payment/GoSend.png" alt="GoSend">
+                <img src="images/logo_payment/SiCepat.png" alt="SiCepat">
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Demess. All rights reserved.
+        </div>
+    </footer>
+<script>
+// =============================================
+// PRODUK DATA - LOAD DARI LOCALSTORAGE
+// =============================================
+
+// Data produk default (fallback jika tidak ada data di localStorage)
+const defaultProducts = [
+    { 
+        id: 1, 
+        name: "boba tea Mariba Rust Brown", 
+        category: "tees", 
+        type: "t-shirt",
+        searchKeywords: ["tee", "t-shirt", "tshirt", "t shirt", "boba", "mariba", "rust", "brown", "tea"],
+        price: 150000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/tee1.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 2, 
+        name: "mask t-shirt", 
+        category: "tees", 
+        type: "t-shirt",
+        searchKeywords: ["tee", "t-shirt", "tshirt", "t shirt", "mask"],
+        price: 150000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/tee2.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 3, 
+        name: "bomber jacket", 
+        category: "outerwear", 
+        type: "jacket",
+        searchKeywords: ["jacket", "outerwear", "bomber", "coat", "bomber jacket"],
+        price: 250000, 
+        originalPrice: 250000, 
+        inStock: false, 
+        image: "images/produk_shop/jacket1.jpeg", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: false }
+        ]
+    },
+    { 
+        id: 4, 
+        name: "knit black sweater", 
+        category: "sweaters", 
+        type: "sweater",
+        searchKeywords: ["sweater", "sweatwear", "knit", "jumper", "pullover", "black sweater", "black"],
+        price: 250000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/sweaters1.jpeg", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: false },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 5, 
+        name: "sweater tye die black white", 
+        category: "sweaters", 
+        type: "sweater",
+        searchKeywords: ["sweater", "sweatwear", "tye die", "tie dye", "jumper", "black white", "tye", "die"],
+        price: 250000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/sweaters2.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 7, 
+        name: "Premium Outerwear Collection", 
+        category: "outerwear", 
+        type: "jacket",
+        searchKeywords: ["jacket", "outerwear", "premium", "collection", "coat"],
+        price: 1200000, 
+        originalPrice: 1500000, 
+        inStock: true, 
+        image: "images/produk_shop/jacket2.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: false }
+        ]
+    },
+    { 
+        id: 8, 
+        name: "Cotton Basic shirts", 
+        category: "shirts", 
+        type: "shirt",
+        searchKeywords: ["shirt", "shirts", "cotton", "basic", "button-down"],
+        price: 120000, 
+        originalPrice: 120000, 
+        inStock: true, 
+        image: "images/produk_shop/shirts3.jpeg", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 9, 
+        name: "denim jeans blue", 
+        category: "pants", 
+        type: "jeans",
+        searchKeywords: ["pants", "jeans", "denim", "blue", "trousers"],
+        price: 320000, 
+        originalPrice: 400000, 
+        inStock: true, 
+        image: "images/produk_shop/pants1a.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: false },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 10, 
+        name: "Classic Denim star custom Pants", 
+        category: "pants", 
+        type: "jeans",
+        searchKeywords: ["pants", "jeans", "denim", "classic", "star", "custom"],
+        price: 450000, 
+        originalPrice: 550000, 
+        inStock: true, 
+        image: "images/produk_shop/pants2.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 11, 
+        name: "shirt eyes gray", 
+        category: "shirts", 
+        type: "shirt",
+        searchKeywords: ["shirt", "shirts", "eyes", "gray", "grey"],
+        price: 280000, 
+        originalPrice: 280000, 
+        inStock: true, 
+        image: "images/produk_shop/shirts2.png", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: false }
+        ]
+    },
+    { 
+        id: 12, 
+        name: "Casual spider Pants", 
+        category: "pants", 
+        type: "pants",
+        searchKeywords: ["pants", "casual", "spider", "trousers"],
+        price: 220000, 
+        originalPrice: 280000, 
+        inStock: true, 
+        image: "images/produk_shop/pants4.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 13, 
+        name: "Premium blue and white Pants", 
+        category: "pants", 
+        type: "pants",
+        searchKeywords: ["pants", "premium", "blue", "white", "trousers"],
+        price: 380000, 
+        originalPrice: 450000, 
+        inStock: true, 
+        image: "images/produk_shop/pants3.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 14, 
+        name: "black midle tee", 
+        category: "tees", 
+        type: "t-shirt",
+        searchKeywords: ["tee", "t-shirt", "tshirt", "t shirt", "black", "midle"],
+        price: 150000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/tee3.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 15, 
+        name: "jacket white signature", 
+        category: "outerwear", 
+        type: "jacket",
+        searchKeywords: ["jacket", "outerwear", "white", "signature", "coat"],
+        price: 250000, 
+        originalPrice: 250000, 
+        inStock: false, 
+        image: "images/produk_shop/jacket3.png", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: false },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 16, 
+        name: "Hoodie skeleton black", 
+        category: "outerwear", 
+        type: "hoodie",
+        searchKeywords: ["hoodie", "sweatshirt", "skeleton", "black", "sweater", "sweatwear"],
+        price: 250000, 
+        originalPrice: 250000, 
+        inStock: false, 
+        image: "images/produk_shop/hoodie6.png", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: false }
+        ]
+    },
+    { 
+        id: 17, 
+        name: "Hoodie Shira custom", 
+        category: "outerwear", 
+        type: "hoodie",
+        searchKeywords: ["hoodie", "sweatshirt", "shira", "custom", "sweater", "sweatwear"],
+        price: 599000, 
+        originalPrice: 700000, 
+        inStock: false, 
+        image: "images/produk_shop/hoodie7.png", 
+        isDiscount: false,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 18, 
+        name: "hoodie black premium", 
+        category: "outerwear", 
+        type: "hoodie",
+        searchKeywords: ["hoodie", "sweatshirt", "black", "premium", "sweater", "sweatwear"],
+        price: 350000, 
+        originalPrice: 490000, 
+        inStock: true, 
+        image: "images/produk_shop/hoodie2.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 19, 
+        name: "hoodie green", 
+        category: "outerwear", 
+        type: "hoodie",
+        searchKeywords: ["hoodie", "sweatshirt", "green", "sweater", "sweatwear"],
+        price: 250000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/hoodie5.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: false },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 20, 
+        name: "Long Shift Millenia brown", 
+        category: "tees", 
+        type: "t-shirt",
+        searchKeywords: ["tee", "t-shirt", "tshirt", "t shirt", "long", "shift", "millenia", "brown"],
+        price: 150000, 
+        originalPrice: 350000, 
+        inStock: false, 
+        image: "images/produk_shop/tee4.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: false },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: false }
+        ]
+    },
+    { 
+        id: 21, 
+        name: "oversized signature white tee", 
+        category: "tees", 
+        type: "t-shirt",
+        searchKeywords: ["tee", "t-shirt", "tshirt", "t shirt", "oversized", "signature", "white"],
+        price: 150000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/tee5.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    },
+    { 
+        id: 22, 
+        name: "sweater tye die black brown milk", 
+        category: "sweaters", 
+        type: "sweater",
+        searchKeywords: ["sweater", "sweatwear", "tye die", "tie dye", "black", "brown", "milk", "jumper"],
+        price: 250000, 
+        originalPrice: 350000, 
+        inStock: true, 
+        image: "images/produk_shop/sweaters3.png", 
+        isDiscount: true,
+        sizes: [
+            { size: "S", available: true },
+            { size: "M", available: true },
+            { size: "L", available: true },
+            { size: "XL", available: true }
+        ]
+    }
+];
+
+// Data produk utama - akan diisi dari localStorage atau default
+let products = [];
+
+// Helper untuk mendapatkan gambar default berdasarkan kategori
+function getDefaultProductImage(category) {
+    const imageMap = {
+        'tees': 'images/produk_shop/tee1.png',
+        't-shirt': 'images/produk_shop/tee1.png',
+        'shirts': 'images/produk_shop/shirts3.jpeg',
+        'outerwear': 'images/produk_shop/jacket1.jpeg',
+        'jacket': 'images/produk_shop/jacket1.jpeg',
+        'sweaters': 'images/produk_shop/sweaters1.jpeg',
+        'sweater': 'images/produk_shop/sweaters1.jpeg',
+        'pants': 'images/produk_shop/pants1a.png',
+        'jeans': 'images/produk_shop/pants1a.png',
+        'hoodie': 'images/produk_shop/hoodie2.png'
+    };
+    
+    return imageMap[category.toLowerCase()] || 'images/produk_shop/tee1.png';
+}
+
+// Fungsi untuk memuat produk dari localStorage
+function loadProductsFromStorage() {
+    try {
+        console.log('🔄 Loading products from storage...');
+        
+        // Coba load dari shopProductsData terlebih dahulu (format sudah di-convert)
+        const savedProducts = localStorage.getItem('shopProductsData');
+        const demessProducts = JSON.parse(localStorage.getItem('demessProducts') || '[]');
+        
+        if (savedProducts && JSON.parse(savedProducts).length > 0) {
+            // Gunakan produk yang sudah di-convert untuk shop
+            products = JSON.parse(savedProducts);
+            console.log('✅ Loaded products from shopProductsData:', products.length);
+            
+            // Merge dengan default products berdasarkan ID untuk menghindari duplikat
+            const mergedProducts = [...products];
+            defaultProducts.forEach(defaultProd => {
+                if (!mergedProducts.find(p => p.id === defaultProd.id)) {
+                    mergedProducts.push(defaultProd);
+                }
+            });
+            
+            products = mergedProducts;
+            console.log('📊 Total products after merge:', products.length);
+            
+        } else if (demessProducts.length > 0) {
+            console.log('🔄 Converting demessProducts to shop format');
+            
+            // Convert admin products to shop format
+            const convertedProducts = demessProducts.map(p => {
+                // Generate search keywords
+                const searchKeywords = [
+                    p.name.toLowerCase(),
+                    p.category.toLowerCase(),
+                    ...p.name.toLowerCase().split(' '),
+                    ...(p.category ? p.category.toLowerCase().split(' ') : [])
+                ].filter(k => k.length > 2);
+                
+                // Remove duplicates
+                const uniqueKeywords = [...new Set(searchKeywords)];
+                
+                return {
+                    id: p.id || Date.now(),
+                    name: p.name,
+                    category: p.category || 'tees',
+                    type: p.category || 't-shirt',
+                    searchKeywords: uniqueKeywords,
+                    price: parseInt(p.price) || 0,
+                    originalPrice: parseInt(p.originalPrice) || parseInt(p.price) || 0,
+                    inStock: (p.stock !== undefined ? p.stock > 0 : true),
+                    image: p.image || getDefaultProductImage(p.category),
+                    isDiscount: p.isDiscount || false,
+                    sizes: [
+                        { size: "S", available: true },
+                        { size: "M", available: true },
+                        { size: "L", available: true },
+                        { size: "XL", available: true }
+                    ],
+                    stock: p.stock || 10
+                };
+            });
+            
+            // Merge dengan default products
+            const mergedProducts = [...convertedProducts];
+            defaultProducts.forEach(defaultProd => {
+                if (!mergedProducts.find(p => p.id === defaultProd.id)) {
+                    mergedProducts.push(defaultProd);
+                }
+            });
+            
+            products = mergedProducts;
+            
+            // Simpan untuk penggunaan berikutnya
+            localStorage.setItem('shopProductsData', JSON.stringify(products));
+            console.log('✅ Converted and saved products:', products.length);
+        } else {
+            console.log('⚠️ No products in localStorage, using default products');
+            products = [...defaultProducts];
+            
+            // Simpan default products ke localStorage untuk pertama kali
+            localStorage.setItem('demessProducts', JSON.stringify(defaultProducts.map(p => ({
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                category: p.category,
+                image: p.image,
+                stock: p.inStock ? 10 : 0,
+                isDiscount: p.isDiscount
+            }))));
+            
+            localStorage.setItem('shopProductsData', JSON.stringify(products));
+        }
+        
+        console.log('📦 Final products count:', products.length);
+        return products;
+        
+    } catch (error) {
+        console.error('❌ Error loading products:', error);
+        // Fallback ke default products
+        products = [...defaultProducts];
+        return products;
+    }
+}
+
+// =============================================
+// VARIABEL GLOBAL
+// =============================================
+
+// Variabel global untuk menyimpan hasil filter
+let currentFilteredProducts = [];
+
+// Data keranjang
+let cart = [];
+let selectedProduct = null;
+let selectedSize = null;
+
+// =============================================
+// FUNGSI UTILITY
+// =============================================
+
+// Format harga untuk tampilan
+function formatPrice(price) {
+    const numPrice = typeof price === 'number' ? price : parseFloat(price) || 0;
+    return numPrice.toLocaleString('id-ID');
+}
+
+// Tampilkan notifikasi
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 25px;
+        background: ${type === 'success' ? '#1a3a2e' : (type === 'error' ? '#3a1a1a' : '#2a2a2a')};
+        color: ${type === 'success' ? '#33cb98' : (type === 'error' ? '#ff6b6b' : '#e0e0e0')};
+        border-radius: 8px;
+        border: 1px solid ${type === 'success' ? '#33cb98' : (type === 'error' ? '#ff6b6b' : '#aaa')};
+        z-index: 9999;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        max-width: 300px;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(-10px);
+    `;
+    notification.textContent = message;
+    notification.className = 'custom-notification';
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateY(0)';
+    }, 10);
+    
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 300);
+    }, 3000);
+}
+
+// =============================================
+// FUNGSI PENCARIAN & FILTER
+// =============================================
+
+// Fungsi untuk memproses parameter URL saat halaman dimuat
+function handleUrlSearchParameters() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('q') || urlParams.get('search');
+    
+    if (searchQuery) {
+        console.log('🔍 Search query from URL:', searchQuery);
+        
+        // Update search input dengan query dari URL
+        const modalSearchInput = document.getElementById('modalSearchInput');
+        if (modalSearchInput) {
+            modalSearchInput.value = searchQuery;
+        }
+        
+        // Lakukan pencarian
+        performSearch(searchQuery);
+        
+        // Update URL tanpa reload (untuk konsistensi)
+        const newUrl = `${window.location.pathname}?q=${encodeURIComponent(searchQuery)}`;
+        window.history.replaceState({}, document.title, newUrl);
+    } else {
+        // Jika tidak ada query, tampilkan semua produk
+        currentFilteredProducts = [...products];
+        applyAllFilters();
+        updateSearchHeader('');
+    }
+}
+
+// Fungsi utama untuk melakukan pencarian
+function performSearch(query) {
+    const trimmedQuery = query.toLowerCase().trim();
+    
+    if (!trimmedQuery || trimmedQuery === '') {
+        // Jika query kosong, reset ke semua produk
+        currentFilteredProducts = [...products];
+        applyAllFilters();
+        updateSearchHeader('');
+        return;
+    }
+    
+    console.log('🔍 Performing search for:', trimmedQuery);
+    
+    // Filter produk berdasarkan query
+    currentFilteredProducts = products.filter(product => {
+        // 1. Cek di nama produk
+        const nameMatch = product.name.toLowerCase().includes(trimmedQuery);
+        
+        // 2. Cek di kategori
+        const categoryMatch = product.category.toLowerCase().includes(trimmedQuery);
+        
+        // 3. Cek di tipe produk
+        const typeMatch = product.type.toLowerCase().includes(trimmedQuery);
+        
+        // 4. Cek di searchKeywords jika ada
+        let keywordMatch = false;
+        if (product.searchKeywords && Array.isArray(product.searchKeywords)) {
+            keywordMatch = product.searchKeywords.some(keyword => 
+                keyword.toLowerCase().includes(trimmedQuery)
+            );
+        }
+        
+        // 5. Cek partial matches
+        const words = trimmedQuery.split(' ').filter(word => word.length > 2);
+        let partialMatch = false;
+        if (words.length > 0) {
+            partialMatch = words.some(word => {
+                return product.name.toLowerCase().includes(word) ||
+                       (product.searchKeywords && product.searchKeywords.some(kw => 
+                           kw.toLowerCase().includes(word)
+                       ));
+            });
+        }
+        
+        // 6. Mapping kata kunci umum ke kategori/tipe
+        const searchMappings = {
+            // Sweatwear-related
+            'sweatwear': ['sweater', 'sweat', 'hoodie', 'jumper', 'pullover'],
+            'sweater': ['sweater', 'sweatwear', 'jumper', 'pullover'],
+            'hoodie': ['hoodie', 'sweatshirt', 'sweater'],
+            
+            // Jacket-related
+            'jacket': ['jacket', 'outerwear', 'coat', 'bomber'],
+            'outerwear': ['jacket', 'coat', 'bomber', 'hoodie'],
+            
+            // T-shirt related
+            'tee': ['tee', 't-shirt', 't shirt'],
+            't-shirt': ['tee', 't-shirt', 't shirt', 'tshirt'],
+            'tshirt': ['tee', 't-shirt', 't shirt'],
+            't shirt': ['tee', 't-shirt', 't shirt'],
+            
+            // Pants-related
+            'pants': ['pants', 'jeans', 'trousers'],
+            'jeans': ['pants', 'jeans', 'denim'],
+            'denim': ['pants', 'jeans', 'denim'],
+            
+            // Shirt-related
+            'shirt': ['shirt', 'blouse', 'button-down']
+        };
+        
+        // Cek mapping
+        let mappingMatch = false;
+        if (searchMappings[trimmedQuery]) {
+            mappingMatch = searchMappings[trimmedQuery].some(term => {
+                return product.name.toLowerCase().includes(term) ||
+                       product.category.toLowerCase().includes(term) ||
+                       product.type.toLowerCase().includes(term) ||
+                       (product.searchKeywords && product.searchKeywords.some(keyword => 
+                           keyword.toLowerCase().includes(term)
+                       ));
+            });
+        }
+        
+        // Return true jika ada kecocokan di salah satu field
+        return nameMatch || categoryMatch || typeMatch || keywordMatch || partialMatch || mappingMatch;
+    });
+    
+    console.log('📊 Found products:', currentFilteredProducts.length);
+    
+    // Auto-select kategori jika ditemukan kecocokan
+    autoSelectCategory(trimmedQuery);
+    
+    // Apply filter lainnya
+    applyAllFilters();
+    updateSearchHeader(trimmedQuery);
+}
+
+// Fungsi untuk auto-select kategori berdasarkan pencarian
+function autoSelectCategory(query) {
+    const categoryMapping = {
+        'sweatwear': 'sweaters',
+        'sweater': 'sweaters',
+        'hoodie': 'outerwear',
+        'jacket': 'outerwear',
+        'outerwear': 'outerwear',
+        'tee': 'tees',
+        't-shirt': 'tees',
+        'tshirt': 'tees',
+        't shirt': 'tees',
+        'pants': 'pants',
+        'jeans': 'pants',
+        'denim': 'pants',
+        'shirt': 'shirts'
+    };
+    
+    const mappedCategory = categoryMapping[query];
+    if (mappedCategory) {
+        // Uncheck semua checkbox kategori terlebih dahulu
+        document.querySelectorAll('input[name="categories"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        // Check kategori yang sesuai
+        const categoryCheckbox = document.getElementById(mappedCategory);
+        if (categoryCheckbox) {
+            categoryCheckbox.checked = true;
+            console.log('✅ Auto-selected category:', mappedCategory);
+        }
+    }
+}
+
+// Fungsi untuk update header hasil pencarian
+function updateSearchHeader(keyword) {
+    const resultsCount = document.getElementById('resultsCount');
+    const totalProducts = currentFilteredProducts.length;
+    
+    if (keyword && keyword.trim() !== '') {
+        resultsCount.textContent = `Showing ${totalProducts} results for "${keyword}"`;
+    } else {
+        resultsCount.textContent = `Showing ${totalProducts} products`;
+    }
+}
+
+// Fungsi untuk menerapkan semua filter
+function applyAllFilters() {
+    const selectedCategories = Array.from(document.querySelectorAll('input[name="categories"]:checked'))
+        .map(checkbox => checkbox.value);
+    const productType = document.querySelector('input[name="product-type"]:checked').value;
+    const availability = document.querySelector('input[name="availability"]:checked').value;
+    const priceRange = document.querySelector('input[name="price"]:checked').value;
+    const sortBy = document.getElementById('sort').value;
+    
+    let resultProducts = currentFilteredProducts.filter(product => {
+        // Filter kategori
+        if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+            return false;
+        }
+        
+        // Filter tipe produk (discount)
+        if (productType === 'discount' && !product.isDiscount) {
+            return false;
+        }
+        
+        // Filter ketersediaan
+        if (availability === 'in-stock' && !product.inStock) {
+            return false;
+        }
+        
+        // Filter harga
+        switch(priceRange) {
+            case 'under-370':
+                if (product.price >= 370000) return false;
+                break;
+            case '370-500':
+                if (product.price < 370000 || product.price > 500000) return false;
+                break;
+            case 'over-500':
+                if (product.price <= 500000) return false;
+                break;
+        }
+        
+        return true;
+    });
+    
+    // Urutkan produk
+    resultProducts = sortProducts(resultProducts, sortBy);
+    
+    // Render produk
+    renderProducts(resultProducts);
+}
+
+// Fungsi untuk mengurutkan produk
+function sortProducts(products, sortBy) {
+    const sortedProducts = [...products];
+    
+    switch (sortBy) {
+        case 'price-low':
+            return sortedProducts.sort((a, b) => a.price - b.price);
+        case 'price-high':
+            return sortedProducts.sort((a, b) => b.price - a.price);
+        case 'popular':
+            // Simulasi popularitas berdasarkan ID atau discount
+            return sortedProducts.sort((a, b) => {
+                const aScore = (a.isDiscount ? 2 : 0) + (a.inStock ? 1 : 0);
+                const bScore = (b.isDiscount ? 2 : 0) + (b.inStock ? 1 : 0);
+                return bScore - aScore;
+            });
+        case 'recent':
+        default:
+            return sortedProducts.sort((a, b) => b.id - a.id); // Produk baru dulu
+    }
+}
+
+// Fungsi untuk render produk ke grid
+function renderProducts(filteredProducts) {
+    const productsGrid = document.getElementById('productsGrid');
+    const resultsCount = document.getElementById('resultsCount');
+    
+    if (filteredProducts.length === 0) {
+        productsGrid.innerHTML = `
+            <div class="no-products">
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+                <button class="reset-filters" onclick="resetFilters()" style="margin-top: 20px;">
+                    Reset All Filters
+                </button>
+            </div>
+        `;
+        resultsCount.textContent = 'Showing 0 products';
+        return;
+    }
+    
+    productsGrid.innerHTML = filteredProducts.map(product => {
+        const discount = product.originalPrice > product.price ? 
+            Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+        
+        // Tentukan status stok
+        const stockStatus = product.inStock ? 'In Stock' : 'Out of Stock';
+        const stockClass = product.inStock ? 'in-stock' : 'out-of-stock';
+        
+        // Tentukan apakah produk dari admin (ID tinggi)
+        const isFromAdmin = product.id > 1000 || !defaultProducts.find(p => p.id === product.id);
+        const adminBadge = isFromAdmin ? `<span class="admin-badge" style="position:absolute; top:10px; left:10px; background:#33cb98; color:#121212; padding:2px 6px; border-radius:3px; font-size:10px; font-weight:600;">NEW</span>` : '';
+        
+        return `
+            <div class="product-card" data-id="${product.id}" data-category="${product.category}">
+                <div class="product-image">
+                    ${adminBadge}
+                    ${product.isDiscount && product.originalPrice > product.price ? 
+                        `<span class="discount-badge">-${discount}%</span>` : ''}
+                    ${!product.inStock ? `<span class="out-of-stock-badge">Out of Stock</span>` : ''}
+                    <img src="${product.image}" alt="${product.name}" 
+                         onerror="this.src='https://via.placeholder.com/300x300/2a2a2a/33cb98?text=Product+Image'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="product-price">
+                        <span class="current-price">Rp ${formatPrice(product.price)}</span>
+                        ${product.originalPrice > product.price ? 
+                            `<span class="original-price">Rp ${formatPrice(product.originalPrice)}</span>` : ''}
+                    </div>
+                    <div class="product-type">${product.category} • <span class="${stockClass}">${stockStatus}</span></div>
+                    ${isFromAdmin ? `<div style="font-size:10px; color:#33cb98; margin-top:5px;">Added by Admin</div>` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    // Tambahkan event listener untuk setiap product card
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const productId = parseInt(this.getAttribute('data-id'));
+            showSizeModal(productId);
+        });
+    });
+    
+    // Update count
+    const totalItems = filteredProducts.length;
+    const searchQuery = new URLSearchParams(window.location.search).get('q');
+    if (searchQuery) {
+        resultsCount.textContent = `Found ${totalItems} results for "${searchQuery}"`;
+    } else {
+        resultsCount.textContent = `Showing ${totalItems} products`;
+    }
+}
+
+// Fungsi untuk reset semua filter termasuk pencarian
+function resetFilters() {
+    console.log('🔄 Resetting all filters...');
+    
+    // Reset form filter
+    document.querySelectorAll('input[name="categories"]').forEach(checkbox => { 
+        checkbox.checked = false; 
+    });
+    document.getElementById('all-products').checked = true;
+    document.getElementById('all').checked = true;
+    document.getElementById('under-370').checked = true;
+    document.getElementById('sort').value = 'recent';
+    
+    // Reset pencarian
+    currentFilteredProducts = [...products];
+    
+    // Clear URL parameter
+    window.history.replaceState({}, document.title, window.location.pathname);
+    
+    // Clear search input
+    const modalSearchInput = document.getElementById('modalSearchInput');
+    if (modalSearchInput) {
+        modalSearchInput.value = '';
+    }
+    
+    // Update tampilan
+    applyAllFilters();
+    updateSearchHeader('');
+    
+    console.log('✅ All filters and search have been reset');
+    showNotification('All filters have been reset', 'info');
+}
+
+// =============================================
+// FUNGSI KERANJANG BELANJA
+// =============================================
+
+// Fungsi untuk memperbarui badge cart
+function updateCartBadge() {
+    const cartBadge = document.getElementById('cartBadge');
+    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    
+    if (cartBadge) {
+        cartBadge.textContent = totalItems;
+        
+        // Sembunyikan badge jika tidak ada item
+        if (totalItems === 0) {
+            cartBadge.style.display = 'none';
+        } else {
+            cartBadge.style.display = 'flex';
+        }
+    }
+}
+
+// Fungsi untuk menampilkan modal pemilihan ukuran
+function showSizeModal(productId) {
+    selectedProduct = products.find(p => p.id === productId);
+    if (!selectedProduct) {
+        showNotification('Product not found', 'error');
+        return;
+    }
+    
+    // Reset selected size
+    selectedSize = null;
+    
+    // Update modal content
+    const sizeModalImage = document.getElementById('sizeModalImage');
+    const sizeModalName = document.getElementById('sizeModalName');
+    const sizeModalPrice = document.getElementById('sizeModalPrice');
+    
+    if (sizeModalImage) sizeModalImage.src = selectedProduct.image;
+    if (sizeModalName) sizeModalName.textContent = selectedProduct.name;
+    if (sizeModalPrice) sizeModalPrice.textContent = `Rp ${formatPrice(selectedProduct.price)}`;
+    
+    // Generate size options
+    const sizeOptionsContainer = document.getElementById('sizeOptions');
+    if (sizeOptionsContainer) {
+        sizeOptionsContainer.innerHTML = '';
+        
+        selectedProduct.sizes.forEach(sizeInfo => {
+            const sizeOption = document.createElement('div');
+            sizeOption.className = `size-option ${sizeInfo.available ? '' : 'unavailable'}`;
+            sizeOption.textContent = sizeInfo.size;
+            sizeOption.setAttribute('data-size', sizeInfo.size);
+            
+            if (sizeInfo.available) {
+                sizeOption.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    sizeOptionsContainer.querySelectorAll('.size-option').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    selectedSize = this.getAttribute('data-size');
+                    
+                    // Enable add to cart button
+                    const sizeModalAddToCartBtn = document.getElementById('sizeModalAddToCart');
+                    if (sizeModalAddToCartBtn) {
+                        sizeModalAddToCartBtn.disabled = false;
+                        sizeModalAddToCartBtn.innerHTML = `Add to Cart - Size: ${selectedSize}`;
+                    }
+                });
+            } else {
+                sizeOption.title = 'This size is currently unavailable';
+            }
+            
+            sizeOptionsContainer.appendChild(sizeOption);
+        });
+    }
+    
+    // Disable add to cart button initially
+    const sizeModalAddToCartBtn = document.getElementById('sizeModalAddToCart');
+    if (sizeModalAddToCartBtn) {
+        sizeModalAddToCartBtn.disabled = true;
+        sizeModalAddToCartBtn.innerHTML = 'Select Size First';
+    }
+    
+    // Show modal
+    const sizeModal = document.querySelector('.size-modal');
+    if (sizeModal) {
+        sizeModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Fungsi untuk menyembunyikan modal pemilihan ukuran
+function hideSizeModal() {
+    const sizeModal = document.querySelector('.size-modal');
+    if (sizeModal) {
+        sizeModal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+// Fungsi untuk menambahkan produk ke keranjang (dari Size Modal)
+function addToCartFromModal() {
+    if (!selectedProduct || !selectedSize) return;
+    
+    // Cek stok produk
+    if (!selectedProduct.inStock) {
+        showNotification('Sorry, this product is out of stock', 'error');
+        hideSizeModal();
+        return;
+    }
+    
+    // Cek apakah ukuran tersedia
+    const sizeAvailable = selectedProduct.sizes.find(s => s.size === selectedSize && s.available);
+    if (!sizeAvailable) {
+        showNotification('Sorry, this size is not available', 'error');
+        return;
+    }
+    
+    // Cek apakah produk dengan ukuran yang sama sudah ada di keranjang
+    const existingItem = cart.find(item => 
+        item.id === selectedProduct.id && item.size === selectedSize
+    );
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+        showNotification(`Added another "${selectedProduct.name}" (Size: ${selectedSize}) to cart!`, 'success');
+    } else {
+        // Ambil data produk lengkap dari products array
+        const fullProductData = products.find(p => p.id === selectedProduct.id);
+        
+        cart.push({
+            id: selectedProduct.id,
+            name: selectedProduct.name,
+            price: selectedProduct.price,
+            originalPrice: fullProductData ? fullProductData.originalPrice : selectedProduct.price,
+            quantity: 1,
+            size: selectedSize,
+            image: selectedProduct.image,
+            discountEligible: fullProductData ? fullProductData.isDiscount : false,
+            category: fullProductData ? fullProductData.category : 'tees'
+        });
+        
+        showNotification(`"${selectedProduct.name}" (Size: ${selectedSize}) added to cart!`, 'success');
+    }
+    
+    // Sembunyikan modal
+    hideSizeModal();
+    
+    // Simpan ke localStorage dengan data lengkap
+    saveCartToStorage();
+    
+    // Update badge cart
+    updateCartBadge();
+    
+    // Reset selection
+    selectedProduct = null;
+    selectedSize = null;
+}
+
+// Fungsi untuk menyimpan data keranjang ke localStorage
+function saveCartToStorage() {
+    try {
+        localStorage.setItem('demessCart', JSON.stringify(cart));
+        console.log('💾 Cart saved to localStorage:', cart.length, 'items');
+    } catch (error) {
+        console.error('❌ Error saving cart to localStorage:', error);
+        showNotification('Error saving cart', 'error');
+    }
+}
+
+// Fungsi untuk memuat data keranjang dari localStorage
+function loadCartFromStorage() {
+    try {
+        const savedCart = localStorage.getItem('demessCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartBadge();
+            console.log('🛒 Cart loaded from localStorage:', cart.length, 'items');
+        }
+    } catch (error) {
+        console.error('❌ Error loading cart from localStorage:', error);
+        cart = [];
+    }
+}
+
+// =============================================
+// FUNGSI LOGIN/LOGOUT
+// =============================================
+
+// Fungsi untuk update header login status
+function updateHeaderLoginStatus() {
+    const userEmail = localStorage.getItem('userLoggedIn');
+    const userStatus = document.getElementById('userStatus');
+    const userEmailDisplay = document.getElementById('userEmailDisplay');
+    
+    if (userEmail && userStatus && userEmailDisplay) {
+        userStatus.style.display = 'block';
+        userEmailDisplay.textContent = userEmail.split('@')[0];
+    } else if (userStatus) {
+        userStatus.style.display = 'none';
+    }
+}
+
+// Fungsi untuk logout
+function logoutUser() {
+    if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('userLoggedIn');
+        localStorage.removeItem('demessLoggedInUser');
+        updateHeaderLoginStatus();
+        showNotification('Logged out successfully!', 'info');
+        
+        // Refresh page setelah logout
+        setTimeout(() => {
+            window.location.reload();
+        }, 1000);
+    }
+}
+
+// =============================================
+// FUNGSI REFRESH PRODUK DARI ADMIN
+// =============================================
+
+// Fungsi untuk refresh produk dari localStorage (dipanggil saat ada update dari admin)
+function refreshProductsFromStorage() {
+    console.log('🔄 Refreshing products from storage...');
+    
+    // Load ulang produk dari storage
+    loadProductsFromStorage();
+    
+    // Refresh tampilan berdasarkan parameter URL saat ini
+    handleUrlSearchParameters();
+    
+    // Tampilkan notifikasi
+    showNotification('Products updated!', 'info');
+}
+
+// =============================================
+// INITIALIZATION
+// =============================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🏪 Shop page loaded');
+    
+    // Muat produk dari storage
+    loadProductsFromStorage();
+    
+    // Muat data keranjang dari localStorage
+    loadCartFromStorage();
+    
+    // Update login status
+    updateHeaderLoginStatus();
+    
+    // Setup DOM elements
+    const hamburgerMenu = document.querySelector('.hamburger-menu');
+    const sidebarMenu = document.querySelector('.sidebar-menu');
+    const closeMenu = document.querySelector('.close-menu');
+    const sidebarOverlay = document.querySelector('.sidebar-overlay');
+    const searchIcon = document.getElementById('searchIcon');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const closeSearchBtn = document.getElementById('closeSearch');
+    const modalSearchInput = document.getElementById('modalSearchInput');
+    const modalSearchButton = document.getElementById('modalSearchButton');
+    const popularTerms = document.querySelectorAll('.search-term');
+    const closeSizeModalBtn = document.querySelector('.close-size-modal');
+    const sizeModalAddToCartBtn = document.getElementById('sizeModalAddToCart');
+    const logoutHeaderBtn = document.getElementById('logoutHeaderBtn');
+    
+    // --- Event listener untuk menu sidebar ---
+    if (hamburgerMenu) {
+        hamburgerMenu.addEventListener('click', function() { 
+            sidebarMenu.classList.add('active'); 
+            sidebarOverlay.classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+        });
+    }
+    
+    if (closeMenu) {
+        closeMenu.addEventListener('click', function() { 
+            sidebarMenu.classList.remove('active'); 
+            sidebarOverlay.classList.remove('active'); 
+            document.body.style.overflow = ''; 
+        });
+    }
+    
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', function() { 
+            sidebarMenu.classList.remove('active'); 
+            sidebarOverlay.classList.remove('active'); 
+            document.body.style.overflow = ''; 
+        });
+    }
+
+    // --- Event listener untuk pencarian ---
+    if (searchIcon) {
+        searchIcon.addEventListener('click', function() { 
+            searchOverlay.classList.add('active'); 
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => {
+                if (modalSearchInput) modalSearchInput.focus();
+            }, 100);
+        });
+    }
+    
+    if (closeSearchBtn) {
+        closeSearchBtn.addEventListener('click', function() { 
+            searchOverlay.classList.remove('active'); 
+            document.body.style.overflow = ''; 
+            if (modalSearchInput) modalSearchInput.value = ''; 
+        });
+    }
+    
+    if (modalSearchButton) {
+        modalSearchButton.addEventListener('click', function() {
+            const query = modalSearchInput ? modalSearchInput.value.trim() : '';
+            if (query) {
+                // Update URL dengan parameter search
+                const newUrl = `${window.location.pathname}?q=${encodeURIComponent(query)}`;
+                window.history.pushState({}, '', newUrl);
+                
+                // Lakukan pencarian
+                performSearch(query);
+                
+                // Tutup search overlay
+                searchOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+    
+    if (modalSearchInput) {
+        modalSearchInput.addEventListener('keypress', function(e) { 
+            if (e.key === 'Enter') { 
+                const query = this.value.trim();
+                if (query) {
+                    // Update URL dengan parameter search
+                    const newUrl = `${window.location.pathname}?q=${encodeURIComponent(query)}`;
+                    window.history.pushState({}, '', newUrl);
+                    
+                    // Lakukan pencarian
+                    performSearch(query);
+                    
+                    // Tutup search overlay
+                    searchOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            } 
+        });
+    }
+    
+    if (popularTerms && popularTerms.length > 0) {
+        popularTerms.forEach(term => { 
+            term.addEventListener('click', function() { 
+                const searchTerm = this.getAttribute('data-term');
+                if (modalSearchInput) modalSearchInput.value = searchTerm;
+                
+                // Update URL dengan parameter search
+                const newUrl = `${window.location.pathname}?q=${encodeURIComponent(searchTerm)}`;
+                window.history.pushState({}, '', newUrl);
+                
+                // Lakukan pencarian
+                performSearch(searchTerm);
+                
+                // Tutup search overlay
+                searchOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }); 
+        });
+    }
+    
+    // --- Event listener untuk filter produk ---
+    document.querySelectorAll('input[name="categories"], input[name="product-type"], input[name="availability"], input[name="price"]').forEach(input => { 
+        input.addEventListener('change', function() {
+            applyAllFilters();
+        }); 
+    });
+    
+    const sortSelect = document.getElementById('sort');
+    if (sortSelect) {
+        sortSelect.addEventListener('change', function() {
+            applyAllFilters();
+        });
+    }
+    
+    const resetFiltersBtn = document.getElementById('resetFilters');
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', resetFilters);
+    }
+    
+    // --- Event listener untuk produk ---
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.product-card')) {
+            const productCard = e.target.closest('.product-card');
+            const productId = parseInt(productCard.getAttribute('data-id'));
+            
+            showSizeModal(productId);
+        }
+    });
+    
+    // --- Event listener untuk tombol Add to Cart di Size Modal ---
+    if (sizeModalAddToCartBtn) {
+        sizeModalAddToCartBtn.addEventListener('click', addToCartFromModal);
+    }
+    
+    // --- Event listener untuk tombol Close di Size Modal ---
+    if (closeSizeModalBtn) {
+        closeSizeModalBtn.addEventListener('click', hideSizeModal);
+    }
+    
+    // --- Event listener untuk overlay penutup Size Modal ---
+    const sizeModal = document.querySelector('.size-modal');
+    if (sizeModal) {
+        sizeModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideSizeModal();
+            }
+        });
+    }
+    
+    // --- Event listener untuk logout ---
+    if (logoutHeaderBtn) {
+        logoutHeaderBtn.addEventListener('click', logoutUser);
+    }
+    
+    // --- Handle URL parameters saat halaman dimuat ---
+    handleUrlSearchParameters();
+    
+    // --- Handle browser back/forward buttons ---
+    window.addEventListener('popstate', function() {
+        handleUrlSearchParameters();
+    });
+    
+    // --- Listen for storage changes (untuk update real-time dari admin) ---
+    window.addEventListener('storage', function(e) {
+        console.log('📦 Storage event detected:', e.key);
+        
+        if (e.key === 'shopProductsData' || e.key === 'demessProducts') {
+            console.log('🔄 Products updated from admin, refreshing...');
+            
+            // Refresh produk dari storage
+            setTimeout(() => {
+                refreshProductsFromStorage();
+            }, 500);
+        }
+        
+        // Update cart jika ada perubahan
+        if (e.key === 'demessCart') {
+            console.log('🛒 Cart updated, refreshing...');
+            loadCartFromStorage();
+        }
+        
+        // Update login status
+        if (e.key === 'userLoggedIn' || e.key === 'demessLoggedInUser') {
+            console.log('👤 Login status updated');
+            updateHeaderLoginStatus();
+        }
+    });
+    
+    // --- Tambahkan tombol refresh manual untuk debugging ---
+    const refreshBtn = document.createElement('button');
+    refreshBtn.innerHTML = '🔄 Refresh Products';
+    refreshBtn.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        background: #33cb98;
+        color: #121212;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+        z-index: 999;
+        display: none; /* Sembunyikan di production */
+    `;
+    refreshBtn.onclick = refreshProductsFromStorage;
+    document.body.appendChild(refreshBtn);
+    
+    console.log('✅ Shop page initialization complete');
+    
+    // Debug info
+    console.log('📊 Product Statistics:');
+    console.log('- Total products:', products.length);
+    console.log('- From localStorage:', products.filter(p => p.id > 1000 || !defaultProducts.find(dp => dp.id === p.id)).length);
+    console.log('- Default products:', defaultProducts.length);
+});
+
+// =============================================
+// DEBUG FUNCTIONS (Development only)
+// =============================================
+
+// Fungsi untuk debug product system
+function debugProductSystem() {
+    console.log('=== 🔍 PRODUCT SYSTEM DEBUG ===');
+    
+    // 1. Cek produk di localStorage
+    const shopProducts = localStorage.getItem('shopProductsData');
+    const demessProducts = localStorage.getItem('demessProducts');
+    
+    console.log('1. shopProductsData exists:', !!shopProducts);
+    console.log('2. demessProducts exists:', !!demessProducts);
+    
+    if (shopProducts) {
+        const parsed = JSON.parse(shopProducts);
+        console.log('3. shopProducts count:', parsed.length);
+        console.log('4. First product:', parsed[0]);
+    }
+    
+    if (demessProducts) {
+        const parsed = JSON.parse(demessProducts);
+        console.log('5. demessProducts count:', parsed.length);
+        console.log('6. First product:', parsed[0]);
+    }
+    
+    console.log('7. Current products array:', products.length);
+    console.log('8. Default products:', defaultProducts.length);
+    
+    // Cek produk dari admin
+    const adminProducts = products.filter(p => p.id > 1000 || !defaultProducts.find(dp => dp.id === p.id));
+    console.log('9. Products from admin:', adminProducts.length);
+    adminProducts.forEach(p => console.log('   -', p.name, '(ID:', p.id, ')'));
+    
+    console.log('=== END DEBUG ===');
+}
+
+// Fungsi untuk simulate admin adding product
+function simulateAdminProduct() {
+    const testProduct = {
+        id: Date.now(),
+        name: "Test Product from Admin",
+        price: 199000,
+        category: "tees",
+        image: "",
+        stock: 10,
+        isDiscount: true
+    };
+    
+    // Simpan ke demessProducts
+    const demessProducts = JSON.parse(localStorage.getItem('demessProducts') || '[]');
+    demessProducts.push(testProduct);
+    localStorage.setItem('demessProducts', JSON.stringify(demessProducts));
+    
+    // Trigger sync
+    const event = new StorageEvent('storage', {
+        key: 'demessProducts',
+        newValue: JSON.stringify(demessProducts)
+    });
+    window.dispatchEvent(event);
+    
+    showNotification('Test product added by admin!', 'success');
+}
+// =============================================
+// REAL-TIME PRODUCT UPDATES FROM ADMIN
+// =============================================
+
+// Listen for product updates from admin
+window.addEventListener('storage', function(e) {
+    if (e.key === 'shopProductsData') {
+        console.log('🔄 Shop products updated from admin!');
+        loadProducts(); // Reload produk di shop
+    }
+});
+
+// Listen for custom event
+window.addEventListener('shopProductsUpdated', function(e) {
+    console.log('🔄 Custom event: Shop products updated');
+    if (e.detail && e.detail.products) {
+        // Update produk langsung tanpa reload
+        window.allProducts = e.detail.products;
+        displayProducts(window.allProducts);
+        updateProductCount();
+    }
+});
+
+// Auto-check for new products setiap 5 detik
+setInterval(function() {
+    if (window.location.pathname.includes('shop.htm')) {
+        const currentProducts = JSON.parse(localStorage.getItem('shopProductsData') || '[]');
+        if (JSON.stringify(currentProducts) !== JSON.stringify(window.allProducts || [])) {
+            console.log('🔄 Auto-detected new products, refreshing...');
+            loadProducts();
+        }
+    }
+}, 5000);
+</script>
+</body>
+</html>

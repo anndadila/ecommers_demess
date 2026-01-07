@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Demess (Dark Mode)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- DARK MODE VARIABLES --- */
+        :root {
+            --bg-primary: #121212;      /* Background utama (hitam gelap) */
+            --bg-secondary: #1e1e1e;    /* Background elemen/header/sidebar */
+            --text-primary: #ffffff;    /* Teks utama (putih) */
+            --text-secondary: #b0b0b0;  /* Teks sekunder/paragraf */
+            --accent-color: #33cb98;    /* Warna aksen (hijau) */
+            --accent-color-light: rgba(51, 203, 152, 0.1); /* Warna aksen transparan */
+            --border-color: #333333;    /* Warna garis batas */
+            --shadow-color: rgba(0, 0, 0, 0.4); /* Warna bayangan */
+            --card-bg: rgba(30, 30, 30, 0.7); /* Background card */
+        }
+
+        /* --- GLOBAL & RESET (DARK MODE) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            padding-top: 80px; /* UBAH: Tambahkan padding-top untuk header fixed */
+        }
+        
+        /* Header & Navigasi (DARK MODE) */
+        header {
+            background-color: var(--bg-secondary); 
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color); 
+            box-shadow: 0 2px 10px var(--shadow-color); 
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .header-left { 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10; 
+        }
+
+        /* UBAH: Logo Header - Ukuran sama dengan index.htm */
+        .logo {
+            height: 50px; /* UBAH: Ukuran diubah dari 30px ke 50px */
+            display: flex;
+            align-items: center;
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+        }
+        
+        .logo img {
+            height: 100%;
+            width: auto;
+            max-width: 150px; /* UBAH: Tambahkan max-width */
+            object-fit: contain; /* UBAH: Tambahkan object-fit */
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 10; 
+        }
+        
+        .header-actions button,
+        .header-actions a {
+            color: var(--text-primary); 
+            text-decoration: none;
+            font-size: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s; /* UBAH: Tambahkan transition */
+        }
+        
+        .header-actions button:hover,
+        .header-actions a:hover {
+            color: var(--accent-color); /* UBAH: Tambahkan hover effect */
+        }
+        
+        /* UBAH: Hamburger Menu - Ukuran sama dengan index.htm */
+        .hamburger-menu {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-primary); 
+            transition: color 0.3s; /* UBAH: Tambahkan transition */
+        }
+        
+        .hamburger-menu:hover {
+            color: var(--accent-color); /* UBAH: Tambahkan hover effect */
+        }
+
+        /* Sidebar Menu (DARK MODE) */
+        .sidebar-menu {
+            background-color: var(--bg-secondary); 
+            box-shadow: 2px 0 10px var(--shadow-color); 
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100%;
+            z-index: 1000;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .sidebar-menu.active {
+            left: 0;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color); 
+        }
+        
+        /* LOGO SIDEBAR (UKURAN DIPERKECIL SESUAI PERMINTAAN SEBELUMNYA) */
+        .sidebar-logo {
+            height: 45px; /* UBAH: Sesuaikan dengan index.htm */
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-logo img {
+            height: 100%;
+            width: auto;
+            max-width: 120px; /* UBAH: Tambahkan max-width */
+            object-fit: contain; /* UBAH: Tambahkan object-fit */
+        }
+        
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-primary); 
+            transition: color 0.3s; /* UBAH: Tambahkan transition */
+        }
+        
+        .close-menu:hover {
+            color: var(--accent-color); /* UBAH: Tambahkan hover effect */
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .sidebar-nav li {
+            border-bottom: 1px solid #2a2a2a; 
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-primary); 
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .sidebar-nav a:hover {
+            background-color: #2a2a2a; 
+            color: var(--accent-color);
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); 
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- SEARCH OVERLAY (DITAMBAHKAN SAMA DENGAN HALAMAN LAIN) --- */
+        #searchOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 18, 18, 0.98);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        #searchOverlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .search-input-group {
+            display: flex;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: var(--bg-secondary);
+        }
+
+        #modalSearchInput {
+            flex-grow: 1;
+            padding: 18px 20px;
+            border: none;
+            font-size: 1.1rem;
+            outline: none;
+            background-color: transparent;
+            color: var(--text-primary);
+        }
+
+        #modalSearchInput::placeholder {
+            color: var(--text-secondary);
+        }
+
+        #modalSearchButton {
+            padding: 18px 25px;
+            background-color: var(--accent-color);
+            color: var(--bg-primary);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        #modalSearchButton:hover {
+            background-color: #2ab586;
+        }
+
+        #closeSearch {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        #closeSearch:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Popular Search Terms Styling */
+        .popular-terms {
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .popular-terms h4 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .terms-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .search-term {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-term:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-primary);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Content Halaman About (DARK MODE) - BAGIAN YANG DIPERBARUI */
+        .about-page {
+            flex-grow: 1; 
+            padding: 40px 20px; /* UBAH: Hapus margin-top karena body sudah punya padding-top */
+            max-width: 1200px;
+            width: 90%; 
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .about-title {
+            font-family: Georgia, serif; 
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 40px;
+            color: var(--text-primary); 
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .about-hero {
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(51, 203, 152, 0.05) 0%, rgba(18, 18, 18, 0) 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(51, 203, 152, 0.05) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission-statement {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-style: italic;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            padding: 20px;
+            background: var(--accent-color-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1rem;
+            color: var(--text-secondary); 
+            line-height: 1.8;
+            text-align: justify; 
+            text-align-last: center; 
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5em; 
+        }
+
+        /* SECTION KEUNGGULAN KUALITAS PRODUK - BAGIAN BARU */
+        .quality-section {
+            margin: 60px 0;
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .quality-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .quality-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: var(--accent-color-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.8rem;
+        }
+
+        .quality-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .quality-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* STATISTICS SECTION */
+        .stats-section {
+            margin: 60px 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(51, 203, 152, 0.08) 0%, rgba(18, 18, 18, 0) 100%);
+            border-radius: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            margin: 60px 0;
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-color-light) 0%, transparent 100%);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .cta-text {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+        }
+
+        /* Footer (SETARA DENGAN BACKGROUND UTAMA) */
+        footer {
+            margin-top: auto; 
+            background: var(--bg-primary);
+            padding: 60px 20px 0;
+            border-top: 1px solid #0a0a0a;
+            text-align: center;
+            width: 100%; 
+        }
+        
+        .copyright {
+            background: var(--bg-primary);
+            color: var(--text-secondary); 
+            font-size: 14px;
+            padding: 20px 0;
+            border-top: 1px solid #0a0a0a;
+            width: 100%;
+        }
+        
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .about-title {
+                font-size: 2rem;
+            }
+            
+            .about-page {
+                padding: 20px 15px;
+                width: 100%;
+            }
+            
+            .about-text {
+                text-align: left;
+                text-align-last: initial;
+                padding: 20px;
+            }
+            
+            .header-content {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                height: 45px;
+            }
+            
+            .quality-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .cta-section {
+                padding: 30px 20px;
+            }
+            
+            .mission-statement {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            /* Responsive untuk search overlay */
+            #modalSearchInput {
+                padding: 15px 18px;
+                font-size: 1rem;
+            }
+            
+            #modalSearchButton {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            
+            .search-term {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .search-container {
+                padding: 15px;
+            }
+            
+            .search-input-group {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+            
+            #modalSearchInput {
+                padding: 15px;
+                width: 100%;
+                border-radius: 8px 8px 0 0;
+            }
+            
+            #modalSearchButton {
+                width: 100%;
+                border-radius: 0 0 8px 8px;
+                padding: 15px;
+            }
+            
+            .terms-list {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left"> 
+                <button class="hamburger-menu" aria-label="Open Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <a href="index.htm" class="logo">
+                <img src="images/logo.jpeg" alt="Demess Logo">
+            </a>
+
+            <div class="header-actions">
+                <button id="searchIcon" aria-label="Search"><i class="fas fa-search"></i></button>
+                <a href="account.htm" aria-label="Account"><i class="fas fa-user"></i></a>
+                <a href="cart.htm" aria-label="Cart"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay (DITAMBAHKAN) -->
+    <div id="searchOverlay">
+        <div class="search-container">
+            <button id="closeSearch" aria-label="Close Search">&times;</button>
+            <div class="search-input-group">
+                <input type="text" id="modalSearchInput" placeholder="Search for products, collections..." aria-label="Search Input">
+                <button id="modalSearchButton" aria-label="Perform Search"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="popular-terms">
+                <h4>Popular Search Terms:</h4>
+                <div class="terms-list">
+                    <span class="search-term" data-term="Jacket">Jacket</span>
+                    <span class="search-term" data-term="Hoodie">Hoodie</span>
+                    <span class="search-term" data-term="T-shirt">T-shirt</span>
+                    <span class="search-term" data-term="Denim">Denim</span>
+                    <span class="search-term" data-term="New Arrivals">New Arrivals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-menu">
+        <div class="sidebar-header">
+            <a href="index.htm" class="sidebar-logo">
+                <img src="images/logo.jpeg" alt="Demess Logo">
+            </a>
+            <button class="close-menu" aria-label="Close Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="index.htm">Home</a></li>
+            <li><a href="shop.htm">Shop</a></li>
+            <li><a href="about.htm">About</a></li>
+        </ul>
+    </div>
+    <div class="sidebar-overlay"></div>
+    
+    <section class="about-page">        
+        <div class="about-hero">
+            <div class="about-hero-content">
+            </div>
+        </div>
+
+        <div class="about-text">
+            <p>
+                Demess is an Indonesian lifestyle retail brand founded in 2023. The label creates original, youth-driven clothing and accessories inspired by pop culture, street style, and anime.
+            </p>
+            <p>
+                Known for unisex designs and graphic storytelling, Demess has become a notable presence in Indonesia's fashion scene. The brand operates online through its website and major e-commerce platforms and is headquartered in South Tangerang, Indonesia.
+            </p>
+        </div>
+
+        <!-- SECTION KEUNGGULAN KUALITAS PRODUK -->
+        <div class="quality-section">
+            <h2 class="section-title">Our Quality Promise</h2>
+            
+            <div class="quality-grid">
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3>Premium Materials</h3>
+                    <p>Menggunakan bahan premium dengan breathable fabric yang nyaman sepanjang hari. Setiap material dipilih untuk memberikan kenyamanan maksimal.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Vibrant Colors</h3>
+                    <p>Teknologi printing terbaru memastikan warna tetap cerah dan tahan lama setelah berkali-kali pencucian tanpa memudar.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Perfect Fit</h3>
+                    <p>Desain dengan proporsi tepat untuk tubuh Indonesia. Setiap potongan dirancang untuk memberikan siluet yang flattering.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Durability</h3>
+                    <p>Jahitan berkualitas tinggi dan teknik finishing premium memastikan produk tahan lama dan tidak mudah rusak.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Eco-Friendly</h3>
+                    <p>Kami menggunakan bahan ramah lingkungan dan proses produksi yang mengurangi dampak terhadap alam.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Quality Control</h3>
+                    <p>Setiap produk melalui 3 tahap pemeriksaan ketat sebelum dikirim ke tangan pelanggan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTICS SECTION -->
+        <div class="stats-section">
+            <h2 class="section-title">Demess in Numbers</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Unique Designs</span>
+                </div>
+                
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Customer Support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA SECTION -->
+        <div class="cta-section">
+            <h2 class="cta-title">Experience Demess Quality</h2>
+            <p class="cta-text">Temukan koleksi terbaru kami dengan kualitas terbaik yang kami janjikan. Setiap pembelian adalah investasi dalam gaya dan kenyamanan.</p>
+            <a href="shop.htm" class="cta-button">Shop Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copyright">
+            &copy; 2023 Demess. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const sidebarMenu = document.querySelector('.sidebar-menu');
+            const closeMenu = document.querySelector('.close-menu');
+            const sidebarOverlay = document.querySelector('.sidebar-overlay');
+            const searchIcon = document.getElementById('searchIcon');
+            
+            // Search Overlay elements
+            const searchOverlay = document.getElementById('searchOverlay');
+            const closeSearchBtn = document.getElementById('closeSearch');
+            const modalSearchInput = document.getElementById('modalSearchInput');
+            const modalSearchButton = document.getElementById('modalSearchButton');
+            const popularTerms = document.querySelectorAll('.search-term');
+
+            if (hamburgerMenu) {
+                hamburgerMenu.addEventListener('click', function() { 
+                    sidebarMenu.classList.add('active'); 
+                    sidebarOverlay.classList.add('active'); 
+                    document.body.style.overflow = 'hidden'; 
+                });
+            }
+
+            if (closeMenu) {
+                closeMenu.addEventListener('click', function() { 
+                    sidebarMenu.classList.remove('active'); 
+                    sidebarOverlay.classList.remove('active'); 
+                    document.body.style.overflow = ''; 
+                });
+            }
+
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() { 
+                    sidebarMenu.classList.remove('active'); 
+                    sidebarOverlay.classList.remove('active'); 
+                    document.body.style.overflow = ''; 
+                });
+            }
+            
+            // --- Search Overlay Logic (DITAMBAHKAN) ---
+            if (searchIcon) {
+                searchIcon.addEventListener('click', function() {
+                    searchOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    modalSearchInput.focus();
+                });
+            }
+
+            if (closeSearchBtn) {
+                closeSearchBtn.addEventListener('click', function() {
+                    searchOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    modalSearchInput.value = '';
+                });
+            }
+
+            // Fungsi untuk perform search
+            function performSearch(query) {
+                const trimmedQuery = query.trim();
+                if (trimmedQuery !== '') {
+                    const encodedQuery = encodeURIComponent(trimmedQuery);
+                    window.location.href = `shop.htm?q=${encodedQuery}`;
+                }
+            }
+
+            // Event listener untuk search button
+            if (modalSearchButton) {
+                modalSearchButton.addEventListener('click', function() {
+                    performSearch(modalSearchInput.value);
+                });
+            }
+
+            // Event listener untuk Enter key di input search
+            if (modalSearchInput) {
+                modalSearchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch(this.value);
+                    }
+                });
+            }
+
+            // Event listener untuk popular terms
+            if (popularTerms) {
+                popularTerms.forEach(term => {
+                    term.addEventListener('click', function() {
+                        const searchTerm = this.getAttribute('data-term');
+                        modalSearchInput.value = searchTerm;
+                        performSearch(searchTerm);
+                    });
+                });
+            }
+            
+            // Close search overlay dengan ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+                    searchOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            function updateHeaderLoginStatus() {
+                const userEmail = localStorage.getItem('userLoggedIn');
+                const userStatus = document.getElementById('userStatus');
+                const userEmailDisplay = document.getElementById('userEmailDisplay');
+                
+                if (userEmail && userStatus && userEmailDisplay) {
+                    userStatus.style.display = 'block';
+                    userEmailDisplay.textContent = userEmail.split('@')[0];
+                } else if (userStatus) {
+                    userStatus.style.display = 'none';
+                }
+            }
+            
+            // Event listener untuk logout di header
+            updateHeaderLoginStatus();
+            
+            const logoutHeaderBtn = document.getElementById('logoutHeaderBtn');
+            if (logoutHeaderBtn) {
+                logoutHeaderBtn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to logout?')) {
+                        localStorage.removeItem('userLoggedIn');
+                        updateHeaderLoginStatus();
+                        alert('Logged out successfully!');
+                        window.location.reload();
+                    }
+                });
+            }
+
+            // Add animation to quality cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Animate quality cards
+            document.querySelectorAll('.quality-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+
+            // Animate stat items
+            document.querySelectorAll('.stat-item').forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
